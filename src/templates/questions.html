@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Вопросы</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Текст вопроса</th>
+        <th>Количество ответов</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for q in questions %}
+      <tr>
+        <td>{{ q.id }}</td>
+        <td>{{ q.text }}</td>
+        <td>{{ q.answers_count }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="3">Нет данных.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Топ-3 ответов по вопросу (функция get_top_answers)</h2>
+  <form method="get" class="filters">
+    <label>
+      ID вопроса
+      <input type="number" min="1" name="q_id" value="{{ selected_qid }}" required>
+    </label>
+    <button type="submit">Показать</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ответ</th>
+        <th>Количество</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in top_answers %}
+      <tr>
+        <td>{{ item.answer }}</td>
+        <td>{{ item.answers_count }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="2">Выберите ID вопроса и нажмите «Показать».</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

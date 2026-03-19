@@ -1,0 +1,120 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="grid two">
+  <article class="card">
+    <h2>Количество респондентов по городам</h2>
+    <table>
+      <thead>
+        <tr><th>Город</th><th>Количество</th></tr>
+      </thead>
+      <tbody>
+        {% for row in city_counts %}
+        <tr><td>{{ row.city }}</td><td>{{ row.respondents_count }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">Нет данных.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article class="card">
+    <h2>Средний возраст и распределение по полу</h2>
+    <p class="big-number">{{ avg_age.avg_age if avg_age else "-" }}</p>
+    <table>
+      <thead>
+        <tr><th>Пол</th><th>Количество</th></tr>
+      </thead>
+      <tbody>
+        {% for row in gender_counts %}
+        <tr><td>{{ row.gender }}</td><td>{{ row.respondents_count }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">Нет данных.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Популярные ответы по вопросу</h2>
+  <form method="get" class="filters">
+    <label>
+      Вопрос
+      <select name="popular_qid">
+        <option value="">Выберите вопрос</option>
+        {% for q in questions %}
+        <option value="{{ q.id }}" {% if popular_qid == (q.id|string) %}selected{% endif %}>{{ q.id }} - {{ q.text }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Показать</button>
+  </form>
+
+  {% if popular_answer %}
+  <p><strong>Самый популярный ответ:</strong> {{ popular_answer.answer }} ({{ popular_answer.answers_count }})</p>
+  {% endif %}
+
+  <h3>Топ-3</h3>
+  <table>
+    <thead>
+      <tr><th>Ответ</th><th>Количество</th></tr>
+    </thead>
+    <tbody>
+      {% for row in top_three %}
+      <tr><td>{{ row.answer }}</td><td>{{ row.answers_count }}</td></tr>
+      {% else %}
+      <tr><td colspan="2">Выберите вопрос и нажмите «Показать».</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Кто ответил определенным образом</h2>
+  <form method="get" class="filters">
+    <label>
+      Вопрос
+      <select name="filter_qid" required>
+        <option value="">Выберите вопрос</option>
+        {% for q in questions %}
+        <option value="{{ q.id }}" {% if filter_qid == (q.id|string) %}selected{% endif %}>{{ q.id }} - {{ q.text }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Точный текст ответа
+      <input type="text" name="filter_answer" value="{{ filter_answer }}" placeholder="например, Скорее довольна" required>
+    </label>
+    <button type="submit">Найти</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Возраст</th>
+        <th>Пол</th>
+        <th>Город</th>
+        <th>Вопрос</th>
+        <th>Ответ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in filtered_respondents %}
+      <tr>
+        <td>{{ row.id }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.age }}</td>
+        <td>{{ row.gender }}</td>
+        <td>{{ row.city }}</td>
+        <td>{{ row.question }}</td>
+        <td>{{ row.answer }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">Пока нет выборки. Укажите фильтр и нажмите «Найти».</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

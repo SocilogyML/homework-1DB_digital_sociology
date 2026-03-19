@@ -1,0 +1,43 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="grid three">
+  <article class="card stat">
+    <h3>Респондентов</h3>
+    <p>{{ summary.respondents if summary else 0 }}</p>
+  </article>
+  <article class="card stat">
+    <h3>Вопросов</h3>
+    <p>{{ summary.questions if summary else 0 }}</p>
+  </article>
+  <article class="card stat">
+    <h3>Ответов</h3>
+    <p>{{ summary.answers if summary else 0 }}</p>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Последние 10 ответов</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Респондент</th>
+        <th>Вопрос</th>
+        <th>Ответ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in latest_answers %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.question }}</td>
+        <td>{{ item.answer }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="3">Нет данных.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Ответы</h2>
+  <form method="get" class="filters">
+    <label>
+      Вопрос
+      <select name="question_id">
+        <option value="">Любой</option>
+        {% for q in questions %}
+        <option value="{{ q.id }}" {% if question_id == (q.id|string) %}selected{% endif %}>{{ q.id }} - {{ q.text }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Содержит текст
+      <input type="text" name="answer" value="{{ answer_text }}" placeholder="например, доволь">
+    </label>
+    <button type="submit">Применить</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Респондент</th>
+        <th>Вопрос</th>
+        <th>Ответ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in answers %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.name }}</td>
+        <td>{{ a.question }}</td>
+        <td>{{ a.answer }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">Нет данных по фильтру.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

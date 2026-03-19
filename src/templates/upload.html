@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Загрузка CSV через parser.py</h2>
+  <p>Укажите путь к CSV и нажмите кнопку. Можно использовать относительный путь от корня проекта.</p>
+
+  <form method="post" class="filters">
+    <label class="wide">
+      Путь к CSV
+      <input type="text" name="csv_path" value="{{ csv_path_text }}" placeholder="data/sample_data.csv" required>
+    </label>
+    <button type="submit">Загрузить в БД</button>
+  </form>
+
+  <h3>Вывод parser.py</h3>
+  <pre class="terminal">{{ output or "Здесь появится лог загрузки." }}</pre>
+</section>
+{% endblock %}

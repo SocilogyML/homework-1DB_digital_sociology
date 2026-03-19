@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Sociology Survey DB" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">Sociology Survey DB</div>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Главная</a>
+      <a href="{{ url_for('respondents_page') }}">Респонденты</a>
+      <a href="{{ url_for('questions_page') }}">Вопросы</a>
+      <a href="{{ url_for('answers_page') }}">Ответы</a>
+      <a href="{{ url_for('analytics_page') }}">Аналитика</a>
+      <a href="{{ url_for('upload_page') }}">Загрузка CSV</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if error %}
+      <section class="card error">
+        <h2>Ошибка подключения / запроса</h2>
+        <pre>{{ error }}</pre>
+      </section>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
